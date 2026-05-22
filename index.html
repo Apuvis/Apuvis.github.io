@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ata Deniz Ağzıküçük | Developer Portfolio</title>
+    <meta name="description" content="Ata Deniz Ağzıküçük. Karabük Üniversitesi Bilgisayar Mühendisliği Öğrencisi. Siber Güvenlik Araştırmacısı ve Oyun Geliştirici." />
+    
+    <!-- Premium Fonts Pairing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Space Grotesk', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Custom animations and panel glassmorphism definitions -->
+    <link rel="stylesheet" href="./style.css" />
+    
+    <!-- Lucide Icon Font Script for dynamic global vector icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="min-h-screen relative bg-[#030610] text-neutral-100 selection:bg-blue-600/30 selection:text-blue-100 flex flex-col justify-between lang-tr">
+    
+    <!-- Dynamic Background Elements -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0" id="canvas-container">
+      <div class="absolute top-[10%] left-[25%] w-[450px] h-[450px] bg-blue-900/10 rounded-full blur-[140px] animate-pulse-glow"></div>
+      <div class="absolute bottom-[20%] right-[15%] w-[400px] h-[400px] bg-purple-900/10 rounded-full blur-[140px] animate-pulse-glow" style="animation-delay: 3s;"></div>
+      <canvas id="bg-canvas" class="block w-full h-full opacity-60 pointer-events-none"></canvas>
+    </div>
+
+    <!-- Main Dynamic Interface Layout -->
+    <main class="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8 animate-fade-in">
+      
+      <!-- Brand Header Banner -->
+      <header class="relative w-full">
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl glow-hover relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-3">
+            
+            <!-- Metadata & Language switch top line -->
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- Availability indicator -->
+              <div class="inline-flex items-center gap-2 bg-emerald-950/45 border border-emerald-500/20 px-3 py-1 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-[10px] font-mono font-semibold tracking-wider text-emerald-400 uppercase">
+                  <span class="tr-text">Aktif ve İletişime Açık</span>
+                  <span class="en-text">Active & Open for Contact</span>
+                </span>
+              </div>
+
+              <!-- Premium Language selector -->
+              <div class="flex items-center gap-1 p-0.5 bg-neutral-950/80 rounded-lg border border-neutral-800/80">
+                <button type="button" id="btn-lang-tr" class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer">
+                  TR
+                </button>
+                <button type="button" id="btn-lang-en" class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer text-neutral-550 hover:text-neutral-200">
+                  EN
+                </button>
+              </div>
+            </div>
+
+            <!-- Title Header -->
+            <div class="space-y-1">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-neutral-100 to-neutral-300">
+                Ata Deniz Ağzıküçük
+              </h1>
+              <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono text-blue-400">
+                <i data-lucide="terminal" class="w-4 h-4"></i>
+                <span class="tr-text">Bilgisayar Mühendisliği Öğrencisi & Geliştirici</span>
+                <span class="en-text">Computer Engineering Student & Developer</span>
+              </div>
+            </div>
+
+            <!-- Intro bio details (Karabük Üniversitesi ve ilgili alanlar) -->
+            <p class="max-w-2xl text-xs sm:text-sm text-neutral-400 leading-relaxed font-sans mt-2 tr-text">
+              Karabük Üniversitesi Bilgisayar Mühendisliği 1. sınıf öğrencisi. Siber güvenlik araştırmaları ve modern oyun geliştirme (Game Dev) alanlarıyla aktif olarak ilgileniyor ve kendini bu doğrultuda geliştiriyor.
+            </p>
+            <p class="max-w-2xl text-xs sm:text-sm text-neutral-400 leading-relaxed font-sans mt-2 en-text">
+              Karabük University Computer Engineering freshman. Focuses on cybersecurity research and modern game development (Game Dev) technologies to build practical solutions.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Grid Column Division (Symmetric 2-column balanced layout) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        
+        <!-- Left Column: Connected channels and local time widget -->
+        <div class="space-y-6">
+          
+          <!-- Connect Social LinkTree -->
+          <div class="glass-panel p-6 rounded-2xl glow-hover relative overflow-hidden" id="linktree-section">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2">
+                <i data-lucide="link" class="w-5 h-5 text-amber-400"></i>
+                <h3 class="text-base font-display font-semibold text-neutral-100 uppercase tracking-wider tr-text">
+                  Bağlantılı Kanallar
+                </h3>
+                <h3 class="text-base font-display font-semibold text-neutral-100 uppercase tracking-wider en-text">
+                  Connected Channels
+                </h3>
+              </div>
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-400/80 animate-pulse"></i>
+            </div>
+
+            <p class="text-xs text-neutral-400 mb-5 font-mono tr-text">
+              // GitHub, LinkedIn, Instagram ve Steam hesaplarım üzerinden benimle bağlantı kurabilirsiniz.
+            </p>
+            <p class="text-xs text-neutral-400 mb-5 font-mono en-text">
+              // Feel free to connect or follow me through my GitHub, LinkedIn, Instagram, and Steam channels.
+            </p>
+
+            <div class="space-y-3" id="channels-list">
+              <!-- Rendered Dynamically from app.js dataset -->
+              <div class="py-12 text-center text-neutral-600 animate-pulse text-xs font-mono">Yükleniyor / Loading...</div>
+            </div>
+          </div>
+
+          <!-- Location & Time widget zone -->
+          <div class="glass-panel p-5 rounded-2xl glow-hover relative overflow-hidden flex flex-col justify-between" id="local-time-widget">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="flex items-center gap-2 mb-4">
+              <i data-lucide="map-pin" class="w-5 h-5 text-emerald-400"></i>
+              <h3 class="text-base font-display font-semibold text-neutral-100 uppercase tracking-wider tr-text">
+                Konum ve Güncel Zaman
+              </h3>
+              <h3 class="text-base font-display font-semibold text-neutral-100 uppercase tracking-wider en-text">
+                Location & Current Time
+              </h3>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-neutral-400 font-mono tr-text">Konum / Üniversite</span>
+                <span class="text-xs text-neutral-400 font-mono en-text">Location / University</span>
+                <span class="text-xs text-neutral-200 font-mono font-medium">Karabük, Türkiye (UTC+3)</span>
+              </div>
+
+              <div class="flex items-center justify-between pb-2 border-b border-neutral-800/60">
+                <span class="text-xs text-neutral-400 font-mono flex items-center gap-1 tr-text">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-neutral-500"></i> Tarih
+                </span>
+                <span class="text-xs text-neutral-400 font-mono flex items-center gap-1 en-text">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-neutral-500"></i> Date
+                </span>
+                <span class="text-xs text-neutral-200 font-mono font-medium" id="turkey-date">
+                  Yükleniyor / Loading...
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs text-neutral-400 font-mono flex items-center gap-1 tr-text">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-neutral-500"></i> Yerel Saat (Istanbul)
+                </span>
+                <span class="text-xs text-neutral-400 font-mono flex items-center gap-1 en-text">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-neutral-500"></i> Local Time (Istanbul)
+                </span>
+                <span class="text-sm font-semibold text-emerald-400 font-mono tracking-wider tabular-nums animate-pulse" id="turkey-clock">
+                  ...
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Technical expertise and inline contact form -->
+        <div class="space-y-6">
+          
+          <!-- Technical metrics & stack selection -->
+          <div class="glass-panel p-6 rounded-2xl glow-hover relative overflow-hidden" id="skills-section">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="flex items-center gap-2 mb-4">
+              <i data-lucide="cpu" class="w-5 h-5 text-blue-400"></i>
+              <h3 class="text-base font-display font-semibold text-neutral-100 uppercase tracking-wider tr-text">
+                Uzmanlık Alanları
+              </h3>
+              <h3 class="text-base font-display font-semibold text-neutral-100 uppercase tracking-wider en-text">
+                Technical Expertise
+              </h3>
+            </div>
+
+            <p class="text-xs text-neutral-400 mb-6 font-mono tr-text">
+              // Çalışmalarımda ve projelerimde ağırlıklı olarak kullandığım teknolojiler.
+            </p>
+            <p class="text-xs text-neutral-400 mb-6 font-mono en-text">
+              // Technologies and stacks I actively work with and focus on.
+            </p>
+
+            <div class="space-y-4">
+              <!-- C and Python (Core Languages) -->
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block mb-2.5 tr-text">// Temel Diller</span>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block mb-2.5 en-text">// Core Languages</span>
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="px-3 py-1.5 rounded-xl text-xs font-mono border bg-blue-600/10 border-blue-500/25 text-blue-300">
+                    C Dili / ANSI C
+                  </span>
+                  <span class="px-3 py-1.5 rounded-xl text-xs font-mono border bg-amber-600/10 border-amber-500/25 text-amber-300">
+                    Python
+                  </span>
+                </div>
+              </div>
+
+              <!-- Cyber Security and Operating Systems -->
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block mb-2.5 tr-text">// Siber Güvenlik, Ağ ve İşletim Sistemleri</span>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block mb-2.5 en-text">// Cyber Security, Network & Operating Systems</span>
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="px-3 py-1.5 rounded-xl text-xs font-mono border bg-emerald-600/10 border-emerald-500/25 text-emerald-300">
+                    Kali Linux
+                  </span>
+                  <span class="px-3 py-1.5 rounded-xl text-xs font-mono border bg-indigo-600/10 border-indigo-500/25 text-indigo-300">
+                    Windows
+                  </span>
+                  <span class="px-3 py-1.5 rounded-xl text-xs font-mono border bg-cyan-600/10 border-cyan-500/25 text-cyan-300">
+                    Network
+                  </span>
+                </div>
+              </div>
+
+              <!-- GDscript (Game Development) -->
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block mb-2.5 tr-text">// Oyun Geliştirme (Oyun Motoru)</span>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block mb-2.5 en-text">// Game Development (Engine)</span>
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="px-3 py-1.5 rounded-xl text-xs font-mono border bg-rose-600/10 border-rose-500/25 text-rose-300 tr-text">
+                    GDScript (Godot Motoru)
+                  </span>
+                  <span class="px-3 py-1.5 rounded-xl text-xs font-mono border bg-rose-600/10 border-rose-500/25 text-rose-300 en-text">
+                    GDScript (Godot Engine)
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact HUB and Live email dispatch form -->
+          <div class="glass-panel rounded-2xl p-6 glow-hover relative overflow-hidden" id="interactive-guestbook">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="flex items-center gap-2 mb-4">
+              <i data-lucide="message-square" class="w-5 h-5 text-indigo-400"></i>
+              <h3 class="text-base font-display font-semibold text-neutral-100 uppercase tracking-wider tr-text">
+                İletişim Formu
+              </h3>
+              <h3 class="text-base font-display font-semibold text-neutral-100 uppercase tracking-wider en-text">
+                Contact Form
+              </h3>
+            </div>
+
+            <div class="space-y-4">
+              <p class="text-xs text-neutral-400 font-mono mb-2 tr-text font-sans">
+                // Doğrudan mesaj gönderin (Anlık Web Formu) veya mail istemcinizde otomatik taslakla açın (E-Posta Taslağı).
+              </p>
+              <p class="text-xs text-neutral-400 font-mono mb-2 en-text font-sans">
+                // Send a message directly (Instant Web Form) or generate pre-drafted email (Native Compose).
+              </p>
+
+              <!-- Delivery route switcher -->
+              <div class="grid grid-cols-2 gap-2 p-1 bg-neutral-950 rounded-xl border border-neutral-800/80 mb-4">
+                <button
+                  type="button"
+                  id="opt-delivery-direct"
+                  class="py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer bg-indigo-600/35 text-indigo-200 border border-indigo-500/25 shadow-sm"
+                >
+                  <span class="tr-text">Anlık Web Formu</span>
+                  <span class="en-text">Instant Web Form</span>
+                </button>
+                <button
+                  type="button"
+                  id="opt-delivery-mailto"
+                  class="py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer text-neutral-500 hover:text-neutral-300"
+                >
+                  <span class="tr-text">E-Posta Taslağı</span>
+                  <span class="en-text">Native Compose</span>
+                </button>
+              </div>
+
+              <form id="contact-form" class="space-y-4">
+                <!-- Honeypot field to trap spambots -->
+                <div class="hidden" style="display: none !important;">
+                  <input type="text" id="guest-honey" name="website_verification_code" autocomplete="off" tabindex="-1" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
+                    <span class="tr-text">İsminiz</span>
+                    <span class="en-text">Your Name</span>
+                  </label>
+                  <div class="relative">
+                    <i data-lucide="user" class="w-4 h-4 text-neutral-500 absolute left-3 top-3"></i>
+                    <input
+                      type="text"
+                      required
+                      id="guest-name"
+                      placeholder="Örn. Can Yılmaz"
+                      class="w-full bg-neutral-950 text-neutral-200 pl-10 pr-4 py-2 text-sm rounded-xl border border-neutral-800 focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
+                    <span class="tr-text font-sans">E-Posta Adresiniz</span>
+                    <span class="en-text font-sans">Email Address</span>
+                  </label>
+                  <div class="relative">
+                    <i data-lucide="mail" class="w-4 h-4 text-neutral-500 absolute left-3 top-3"></i>
+                    <input
+                      type="email"
+                      required
+                      id="guest-email"
+                      placeholder="isim@ornek.com"
+                      class="w-full bg-neutral-950 text-neutral-200 pl-10 pr-4 py-2 text-sm rounded-xl border border-neutral-800 focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
+                    <span class="tr-text font-sans">Mesajınız</span>
+                    <span class="en-text font-sans">Your Message</span>
+                  </label>
+                  <textarea
+                    required
+                    id="guest-message"
+                    placeholder="Mesajınızı buraya yazın..."
+                    rows="3"
+                    class="w-full bg-neutral-950 text-neutral-200 px-4 py-2 text-sm rounded-xl border border-neutral-800 focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none transition-all resize-none font-sans"
+                  ></textarea>
+                </div>
+
+                <div class="flex gap-2.5 pt-2">
+                  <button
+                    type="submit"
+                    class="flex-1 cursor-pointer bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white text-xs font-mono font-medium py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-md shadow-indigo-950/40"
+                  >
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    <span id="submit-label">Mesajı Doğrudan Gönder</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Live Submission indicator -->
+              <div id="success-indicator" class="hidden mt-3 bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 p-3 rounded-xl flex items-center gap-2">
+                <i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i>
+                <span class="text-xs font-mono tr-text">
+                  Mesajınız başarıyla iletildi! En kısa sürede dönüş sağlanacaktır.
+                </span>
+                <span class="text-xs font-mono en-text">
+                  Your message has been successfully dispatched! I will get back to you soon.
+                </span>
+              </div>
+
+              <!-- Rate Limit Lock indicator -->
+              <div id="rate-limit-indicator" class="hidden mt-3 bg-rose-950/40 border border-rose-500/30 text-rose-400 p-3 rounded-xl flex items-center gap-2">
+                <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+                <span class="text-xs font-mono tr-text">
+                  Zaten kısa bir süre önce mesaj gönderdiniz! Spam koruması nedeniyle yeni mesaj göndermek için beklemelisiniz.
+                </span>
+                <span class="text-xs font-mono en-text">
+                  You have already sent a message recently! Please wait before sending another one due to spam protection.
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Page Footer -->
+    <footer class="relative z-10 py-8 mt-12 border-t border-neutral-900/60 bg-neutral-950/40 text-neutral-500 text-xs text-center backdrop-blur-md">
+      <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-1 text-center sm:text-left">
+          <p class="font-mono text-[11px] text-neutral-400">
+            © <span id="current-year">2026</span> Ata Deniz Ağzıküçük
+          </p>
+        </div>
+        
+        <div class="flex flex-wrap items-center gap-4 text-[10px] font-mono">
+          <a 
+            href="https://github.com/Apuvis" 
+            target="_blank" 
+            class="text-neutral-500 hover:text-blue-400 transition-colors"
+          >
+            Apuvis on GitHub
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Initial Dynamic Script Loading -->
+    <script>
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+    <script src="./app.js"></script>
+  </body>
+</html>
